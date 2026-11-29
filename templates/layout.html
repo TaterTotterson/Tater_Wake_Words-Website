@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171819">
+  <meta name="description" content="$description">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$description">
+  <title>$title</title>
+  <link rel="icon" href="${base}assets/images/wave.svg" type="image/svg+xml">
+  <link rel="preload" href="${base}assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${base}assets/site.css">
+  <script type="module" src="${base}assets/site.js"></script>
+</head>
+<body data-page="$page" data-base="$base">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a href="${base}index.html" class="brand" aria-label="Tater Wake Words home">
+        <span class="brand-logo"><img src="${base}assets/images/tater-logo.png" alt="" width="1535" height="1024" fetchpriority="high"></span>
+        <span class="brand-label">Wake Words</span>
+      </a>
+      <nav class="site-nav" aria-label="Site navigation">$navigation</nav>
+    </div>
+  </header>
+  <main id="main" class="shell page-main">$body</main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Tater Wake Words</span>
+      <span><a href="https://taterassistant.com/">Tater Assistant</a> <span aria-hidden="true">·</span> <a href="https://github.com/TaterTotterson/Tater-Wake-Words">Catalog on GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

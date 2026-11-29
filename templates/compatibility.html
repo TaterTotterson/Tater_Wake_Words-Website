@@ -1,0 +1,21 @@
+<section class="content-section" aria-labelledby="compat-title">
+  <div class="section-head page-title">
+    <div><span class="eyebrow">Find the right format</span><h1 id="compat-title">Use a wake word</h1><p>Start with the system that runs your voice satellite.</p></div>
+  </div>
+  <div class="guide">
+    <details open>
+      <summary><span>Tater Assistant</span><span class="chip">Wake bundle</span></summary>
+      <p>Pick a word from Tater’s wake-word settings, or paste its <code>.wake-bundle.json</code> link. Tater sends the models supported by your satellite.</p>
+    </details>
+    <details>
+      <summary><span>Home Assistant bridge</span><span class="chip">Wake bundle</span></summary>
+      <p>Open <strong>Voice defaults</strong> in the Tater Home Assistant bridge, then pick a catalog word or paste its wake bundle link.</p>
+      <p><a href="https://github.com/TaterTotterson/Tater-Home-Assistant-Satellites/blob/main/docs/user-guide.md#configure-wake-words">Open the bridge’s wake-word guide</a>.</p>
+    </details>
+    <details>
+      <summary><span>ESPHome</span><span class="chip">microWakeWord</span></summary>
+      <p>Use the catalog’s ESPHome link with ESPHome’s <code>micro_wake_word</code> component. Recent releases use an <code>.esphome.json</code> link; older ESPHome manifests may end in plain <code>.json</code>.</p>
+    </details>
+  </div>
+  <a class="button primary" href="${base}index.html">Find a compatible word <span aria-hidden="true">→</span></a>
+</section>

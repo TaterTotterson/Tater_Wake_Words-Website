@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171819">
+  <meta name="description" content="Choose the right wake-word model format for your satellite.">
+  <meta property="og:title" content="Wake Word Compatibility | Tater Wake Words">
+  <meta property="og:description" content="Choose the right wake-word model format for your satellite.">
+  <title>Wake Word Compatibility | Tater Wake Words</title>
+  <link rel="icon" href="../assets/images/wave.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="module" src="../assets/site.js"></script>
+</head>
+<body data-page="compatibility" data-base="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a href="../index.html" class="brand" aria-label="Tater Wake Words home">
+        <span class="brand-logo"><img src="../assets/images/tater-logo.png" alt="" width="1535" height="1024" fetchpriority="high"></span>
+        <span class="brand-label">Wake Words</span>
+      </a>
+      <nav class="site-nav" aria-label="Site navigation"><a href="../index.html">Catalog</a> <a href="../requests/index.html">Requests</a> <a href="../trainers/index.html">Trainers</a> <a href="../compatibility/index.html" aria-current="page">Compatibility</a></nav>
+    </div>
+  </header>
+  <main id="main" class="shell page-main"><section class="content-section" aria-labelledby="compat-title">
+  <div class="section-head page-title">
+    <div><span class="eyebrow">Find the right format</span><h1 id="compat-title">Use a wake word</h1><p>Start with the system that runs your voice satellite.</p></div>
+  </div>
+  <div class="guide">
+    <details open>
+      <summary><span>Tater Assistant</span><span class="chip">Wake bundle</span></summary>
+      <p>Pick a word from Tater’s wake-word settings, or paste its <code>.wake-bundle.json</code> link. Tater sends the models supported by your satellite.</p>
+    </details>
+    <details>
+      <summary><span>Home Assistant bridge</span><span class="chip">Wake bundle</span></summary>
+      <p>Open <strong>Voice defaults</strong> in the Tater Home Assistant bridge, then pick a catalog word or paste its wake bundle link.</p>
+      <p><a href="https://github.com/TaterTotterson/Tater-Home-Assistant-Satellites/blob/main/docs/user-guide.md#configure-wake-words">Open the bridge’s wake-word guide</a>.</p>
+    </details>
+    <details>
+      <summary><span>ESPHome</span><span class="chip">microWakeWord</span></summary>
+      <p>Use the catalog’s ESPHome link with ESPHome’s <code>micro_wake_word</code> component. Recent releases use an <code>.esphome.json</code> link; older ESPHome manifests may end in plain <code>.json</code>.</p>
+    </details>
+  </div>
+  <a class="button primary" href="../index.html">Find a compatible word <span aria-hidden="true">→</span></a>
+</section>
+</main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Tater Wake Words</span>
+      <span><a href="https://taterassistant.com/">Tater Assistant</a> <span aria-hidden="true">·</span> <a href="https://github.com/TaterTotterson/Tater-Wake-Words">Catalog on GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

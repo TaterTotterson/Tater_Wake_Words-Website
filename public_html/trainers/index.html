@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171819">
+  <meta name="description" content="Train your own wake word with Apple Silicon or NVIDIA Docker.">
+  <meta property="og:title" content="Wake Word Trainers | Tater Wake Words">
+  <meta property="og:description" content="Train your own wake word with Apple Silicon or NVIDIA Docker.">
+  <title>Wake Word Trainers | Tater Wake Words</title>
+  <link rel="icon" href="../assets/images/wave.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="module" src="../assets/site.js"></script>
+</head>
+<body data-page="trainers" data-base="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a href="../index.html" class="brand" aria-label="Tater Wake Words home">
+        <span class="brand-logo"><img src="../assets/images/tater-logo.png" alt="" width="1535" height="1024" fetchpriority="high"></span>
+        <span class="brand-label">Wake Words</span>
+      </a>
+      <nav class="site-nav" aria-label="Site navigation"><a href="../index.html">Catalog</a> <a href="../requests/index.html">Requests</a> <a href="../trainers/index.html" aria-current="page">Trainers</a> <a href="../compatibility/index.html">Compatibility</a></nav>
+    </div>
+  </header>
+  <main id="main" class="shell page-main"><section class="content-section" aria-labelledby="train-title">
+  <div class="section-head page-title">
+    <div><span class="eyebrow">Make something yours</span><h1 id="train-title">Train your own wake word</h1><p>Two ways to run the same guided training workflow on your hardware.</p></div>
+  </div>
+  <div class="trainer-grid">
+    <article class="trainer-card">
+      <span class="row-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 19h20"/></svg></span>
+      <span class="eyebrow">macOS app</span>
+      <h2>Apple Silicon</h2>
+      <p>Download the Mac app, choose a phrase, add optional recordings, and start training.</p>
+      <a class="button primary" href="https://github.com/TaterTotterson/microWakeWord-Trainer-AppleSilicon/releases/latest">Download for Mac</a>
+      <a class="text-link" href="https://github.com/TaterTotterson/microWakeWord-Trainer-AppleSilicon#get-started-on-apple-silicon">Read the Mac guide</a>
+    </article>
+    <article class="trainer-card">
+      <span class="row-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3m6-3v3m-6 12v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/><rect x="10" y="10" width="4" height="4"/></svg></span>
+      <span class="eyebrow">Linux container</span>
+      <h2>NVIDIA Docker</h2>
+      <p>Run the trainer in Docker on a Linux host with an NVIDIA GPU. Train from its local web interface.</p>
+      <a class="button secondary" href="https://github.com/TaterTotterson/microWakeWord-Trainer-Nvidia-Docker#get-started-with-nvidia-docker">See Docker setup</a>
+      <a class="text-link" href="https://github.com/TaterTotterson/microWakeWord-Trainer-Nvidia-Docker/pkgs/container/microwakeword">Docker images</a>
+    </article>
+  </div>
+  <div class="guide-cta">
+    <h2>Export for your setup</h2>
+    <p>Train microWakeWord, openWakeWord, or NanoWakeWord CNN / GRU. Full bundles can also include a per-word wake-boundary model.</p>
+    <a class="text-link" href="../compatibility/index.html">Compare compatibility →</a>
+  </div>
+</section>
+</main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Tater Wake Words</span>
+      <span><a href="https://taterassistant.com/">Tater Assistant</a> <span aria-hidden="true">·</span> <a href="https://github.com/TaterTotterson/Tater-Wake-Words">Catalog on GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

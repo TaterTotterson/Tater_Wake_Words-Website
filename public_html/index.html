@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171819">
+  <meta name="description" content="Find ready-to-use wake words for Tater, Home Assistant, and ESPHome.">
+  <meta property="og:title" content="Tater Wake Words">
+  <meta property="og:description" content="Find ready-to-use wake words for Tater, Home Assistant, and ESPHome.">
+  <title>Tater Wake Words</title>
+  <link rel="icon" href="assets/images/wave.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="module" src="assets/site.js"></script>
+</head>
+<body data-page="catalog" data-base="">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a href="index.html" class="brand" aria-label="Tater Wake Words home">
+        <span class="brand-logo"><img src="assets/images/tater-logo.png" alt="" width="1535" height="1024" fetchpriority="high"></span>
+        <span class="brand-label">Wake Words</span>
+      </a>
+      <nav class="site-nav" aria-label="Site navigation"><a href="index.html" aria-current="page">Catalog</a> <a href="requests/index.html">Requests</a> <a href="trainers/index.html">Trainers</a> <a href="compatibility/index.html">Compatibility</a></nav>
+    </div>
+  </header>
+  <main id="main" class="shell page-main"><section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <span class="eyebrow hero-kicker">The Tater voice collection</span>
+    <h1 id="hero-title">Make it<br><em>your wake word.</em></h1>
+    <p>Pick a phrase your voice satellite will listen for. Browse ready-to-use words, request a new one, or train your own.</p>
+  </div>
+  <div class="voice-art" aria-hidden="true">
+    <div class="voice-orbit"></div>
+    <div class="wave"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+    <span class="art-caption"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M6 10v2a6 6 0 0 0 12 0v-2m-6 8v4m-3 0h6"/></svg> “Hey Tater”</span>
+  </div>
+</section>
+
+<section class="catalog content-section" aria-labelledby="catalog-title">
+  <div class="section-head">
+    <div><span class="eyebrow">Ready to use</span><h2 id="catalog-title">Wake word catalog</h2></div>
+    <span class="chip" data-catalog-count hidden></span>
+  </div>
+  <div data-catalog-list>
+    <form role="search" class="filters" aria-label="Filter the wake-word catalog">
+      <label class="field search-field" for="search"><span>Find a phrase</span><span class="input-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input id="search" type="search" placeholder="Try “Hey Tater”" autocomplete="off">
+      </span></label>
+      <label class="field" for="device"><span>Setup</span><select id="device">
+        <option value="any">Any setup</option><option value="bundle">Tater / HA bridge</option><option value="esphome">ESPHome</option>
+      </select></label>
+      <label class="field" for="language"><span>Language</span><select id="language"><option value="any">Any language</option></select></label>
+    </form>
+    <div class="list" id="results" aria-label="Matching wake words">
+      <p class="list-note">Loading the wake word catalog…</p>
+    </div>
+    <div class="paging" id="paging" hidden>
+      <p id="result-count" role="status"></p>
+      <div class="actions">
+        <button class="button secondary" id="previous" type="button">Previous</button>
+        <button class="button secondary" id="next" type="button">Next</button>
+      </div>
+    </div>
+  </div>
+  <section class="word-detail" data-word-detail aria-labelledby="word-title" hidden>
+    <button class="text-button" id="back" type="button"><span aria-hidden="true">←</span> Back to results</button>
+    <div class="detail-heading"><span class="row-icon wave-icon" aria-hidden="true"></span><div><h3 id="word-title"></h3><p id="word-summary"></p></div></div>
+    <div class="version-section">
+      <h4 id="version-label">Available versions</h4>
+      <p class="small-note">Choose a version to see its compatible install links.</p>
+      <div class="list versions" id="versions" role="group" aria-labelledby="version-label"></div>
+    </div>
+    <div class="install-panel">
+      <label class="field" for="format"><span>Choose your setup</span><select id="format"></select></label>
+      <p class="small-note" id="format-note"></p>
+      <label class="field" for="install-url"><span>Install link</span><input id="install-url" type="text" readonly></label>
+      <div class="actions">
+        <button class="button primary" id="copy-link" type="button">Copy install link</button>
+        <a class="button secondary" id="open-link" target="_blank" rel="noopener noreferrer">Open model manifest</a>
+        <span id="copy-status" class="small-note" role="status"></span>
+      </div>
+    </div>
+  </section>
+  <noscript><p>Enable JavaScript to search, or <a href="https://github.com/TaterTotterson/Tater-Wake-Words">browse the catalog on GitHub</a>.</p></noscript>
+</section>
+</main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Tater Wake Words</span>
+      <span><a href="https://taterassistant.com/">Tater Assistant</a> <span aria-hidden="true">·</span> <a href="https://github.com/TaterTotterson/Tater-Wake-Words">Catalog on GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>
