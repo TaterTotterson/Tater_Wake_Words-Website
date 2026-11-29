@@ -1,5 +1,7 @@
 # Tater Wake Words Website
 
+[![Tater Wake Words: browse or request a wake word](https://img.shields.io/badge/Tater%20Wake%20Words-Browse%20and%20Request-F28C28?style=for-the-badge&logo=googlechrome&logoColor=white)](https://taterwakewords.com/)
+
 The Catalog First site for **taterwakewords.com**. It brings the published wake-word catalog, community training requests, Apple Silicon and NVIDIA Docker trainers, and compatibility guides into one place.
 
 ## Build and preview
