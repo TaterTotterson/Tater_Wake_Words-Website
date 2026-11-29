@@ -1,0 +1,204 @@
+.compat-selector {
+  display: none;
+  min-inline-size: 0;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+@supports selector(:has(*)) {
+  .compat-selector {
+    display: block;
+  }
+
+  .compat-matrix:has(#firmware-esphome:checked) [data-firmware="tater"],
+  .compat-matrix:has(#firmware-tater:checked) [data-firmware="esphome"] {
+    display: none;
+  }
+}
+
+.compat-selector legend {
+  margin-bottom: 4px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.compat-segments {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 100%;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.compat-segments input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+}
+
+.compat-segments label {
+  display: grid;
+  min-height: 42px;
+  place-items: center;
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--muted);
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.compat-segments label:hover {
+  color: var(--text);
+}
+
+.compat-segments input:checked + label {
+  border-color: var(--orange);
+  background: var(--warm);
+  color: var(--orange);
+}
+
+.compat-segments input:focus-visible + label {
+  outline: 2px solid var(--orange);
+  outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+  .compat-segments input:checked + label {
+    border-color: Highlight;
+  }
+
+  .compat-segments input:focus-visible + label {
+    outline-color: CanvasText;
+  }
+}
+
+.compat-section > p,
+.compat-controllers p {
+  max-width: 78ch;
+  margin-top: 7px;
+  color: var(--muted);
+}
+
+.compat-section strong,
+.compat-controllers strong {
+  color: var(--text);
+}
+
+.compat-controllers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 0;
+}
+
+.compat-controllers article {
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.compat-section {
+  margin-top: 24px;
+}
+
+.compat-table {
+  width: 100%;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-spacing: 0;
+  border-radius: 12px;
+  background: var(--panel);
+  text-align: left;
+}
+
+.compat-table :is(th, td) {
+  padding: 9px 12px;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.compat-table thead th {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.compat-table tbody :is(th, td) {
+  border-top: 1px solid var(--border);
+}
+
+.compat-table tbody th {
+  width: 44%;
+}
+
+.compat-table span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.compat-table strong.compat-unavailable {
+  color: var(--red);
+}
+
+.compat-note {
+  line-height: 1.5;
+}
+
+.compat-glossary {
+  margin: 12px 0 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.compat-glossary > div {
+  padding: 9px 12px;
+}
+
+.compat-glossary > div + div {
+  border-top: 1px solid var(--border);
+}
+
+.compat-glossary dt {
+  font-weight: 900;
+}
+
+.compat-glossary dd {
+  max-width: 78ch;
+  margin: 3px 0 0;
+  color: var(--muted);
+}
+
+.compat-cta {
+  margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+  .compat-controllers {
+    grid-template-columns: 1fr;
+  }
+
+  .compat-segments {
+    display: grid;
+  }
+
+  .compat-table :is(th, td) {
+    padding: 8px;
+  }
+}

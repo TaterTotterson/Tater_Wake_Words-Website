@@ -27,7 +27,7 @@ PAGES = {
     "catalog": ("index.html", "Catalog", "Tater Wake Words", "Find ready-to-use wake words for Tater, Home Assistant, and ESPHome."),
     "requests": ("requests/index.html", "Requests", "Wake Word Requests | Tater Wake Words", "Request a wake word and follow its published status."),
     "trainers": ("trainers/index.html", "Trainers", "Wake Word Trainers | Tater Wake Words", "Train your own wake word with Apple Silicon or NVIDIA Docker."),
-    "compatibility": ("compatibility/index.html", "Compatibility", "Wake Word Compatibility | Tater Wake Words", "Choose the right wake-word model format for your satellite."),
+    "compatibility": ("compatibility/index.html", "Compatibility", "Wake Word Compatibility | Tater Wake Words", "Compare wake detection and wake-boundary support by satellite, and choose between Tater, Home Assistant, and ESPHome."),
 }
 
 
@@ -234,8 +234,9 @@ def render_pages(output):
             for key, (path, label, _, _) in PAGES.items()
         )
         body = Template((ROOT / "templates" / f"{current}.html").read_text(encoding="utf-8")).substitute(base=base)
+        page_styles = f'\n  <link rel="stylesheet" href="{base}assets/compatibility.css">' if current == "compatibility" else ""
         result = layout.substitute(base=base, title=html.escape(title), description=html.escape(description),
-                                   navigation=navigation, page=current, body=body)
+                                   navigation=navigation, page=current, body=body, page_styles=page_styles)
         write_text(output / relative, result)
 
 

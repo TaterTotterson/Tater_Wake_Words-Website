@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171819">
-  <meta name="description" content="Choose the right wake-word model format for your satellite.">
+  <meta name="description" content="Compare wake detection and wake-boundary support by satellite, and choose between Tater, Home Assistant, and ESPHome.">
   <meta property="og:title" content="Wake Word Compatibility | Tater Wake Words">
-  <meta property="og:description" content="Choose the right wake-word model format for your satellite.">
+  <meta property="og:description" content="Compare wake detection and wake-boundary support by satellite, and choose between Tater, Home Assistant, and ESPHome.">
   <title>Wake Word Compatibility | Tater Wake Words</title>
   <link rel="icon" href="../assets/images/wave.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/compatibility.css">
   <script type="module" src="../assets/site.js"></script>
 </head>
 <body data-page="compatibility" data-base="../">
@@ -26,24 +27,102 @@
   </header>
   <main id="main" class="shell page-main"><section class="content-section" aria-labelledby="compat-title">
   <div class="section-head page-title">
-    <div><span class="eyebrow">Find the right format</span><h1 id="compat-title">Use a wake word</h1><p>Start with the system that runs your voice satellite.</p></div>
+    <div><span class="eyebrow">Find the right fit</span><h1 id="compat-title">Wake word compatibility</h1><p>Compare wake models and features for your satellite on ESPHome and Tater Firmware.</p></div>
   </div>
-  <div class="guide">
-    <details open>
-      <summary><span>Tater Assistant</span><span class="chip">Wake bundle</span></summary>
-      <p>Pick a word from Tater’s wake-word settings, or paste its <code>.wake-bundle.json</code> link. Tater sends the models supported by your satellite.</p>
-    </details>
-    <details>
-      <summary><span>Home Assistant bridge</span><span class="chip">Wake bundle</span></summary>
-      <p>Open <strong>Voice defaults</strong> in the Tater Home Assistant bridge, then pick a catalog word or paste its wake bundle link.</p>
-      <p><a href="https://github.com/TaterTotterson/Tater-Home-Assistant-Satellites/blob/main/docs/user-guide.md#configure-wake-words">Open the bridge’s wake-word guide</a>.</p>
-    </details>
-    <details>
-      <summary><span>ESPHome</span><span class="chip">microWakeWord</span></summary>
-      <p>Use the catalog’s ESPHome link with ESPHome’s <code>micro_wake_word</code> component. Recent releases use an <code>.esphome.json</code> link; older ESPHome manifests may end in plain <code>.json</code>.</p>
-    </details>
-  </div>
-  <a class="button primary" href="../index.html">Find a compatible word <span aria-hidden="true">→</span></a>
+
+  <section class="compat-section compat-matrix" aria-labelledby="satellites-title">
+    <h2 id="satellites-title">What can my satellite run?</h2>
+    <fieldset class="compat-selector">
+      <legend>Firmware</legend>
+      <div class="compat-segments">
+        <input type="radio" name="firmware" id="firmware-esphome" checked>
+        <label for="firmware-esphome">ESPHome</label>
+        <input type="radio" name="firmware" id="firmware-tater">
+        <label for="firmware-tater">Tater Firmware</label>
+      </div>
+    </fieldset>
+    <table class="compat-table" aria-labelledby="satellites-title">
+      <thead><tr><th scope="col">Satellite</th><th scope="col" data-firmware="esphome">ESPHome wake models</th><th scope="col" data-firmware="tater">Tater wake models</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">Home Assistant Voice PE</th>
+          <td data-firmware="esphome"><strong>microWakeWord only</strong></td>
+          <td data-firmware="tater"><strong>MWW + wake boundary</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">ESP32 Satellite1</th>
+          <td data-firmware="esphome"><strong>microWakeWord only</strong></td>
+          <td data-firmware="tater"><strong>MWW + wake boundary</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">ReSpeaker XVF3800</th>
+          <td data-firmware="esphome"><strong>microWakeWord only</strong></td>
+          <td data-firmware="tater"><strong>MWW + wake boundary</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">ESP32-S3-BOX-3</th>
+          <td data-firmware="esphome"><strong>microWakeWord only</strong></td>
+          <td data-firmware="tater"><strong>MWW + wake boundary</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">M5Stack Atom Echo<span>Original model</span></th>
+          <td data-firmware="esphome"><strong>microWakeWord only</strong></td>
+          <td data-firmware="tater"><strong>MWW + wake boundary</strong><span><a href="https://github.com/TaterTotterson/Tater-Native-Firmware/blob/main/main/boards/atom_echo/README.md">Experimental build</a> · No custom wake sounds</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Amazon Echo</th>
+          <td data-firmware="esphome"><strong class="compat-unavailable">Not compatible</strong></td>
+          <td data-firmware="tater"><strong>MWW, OWW, NWW</strong><span>Dual detection &amp; wake boundary · <a href="https://github.com/TaterTotterson/Tater-Echo-Firmware">Supported, unlocked models only</a></span></td>
+        </tr>
+        <tr data-firmware="tater">
+          <th scope="row">SAT1 HAT + Raspberry Pi<span>Different from ESP32 Satellite1</span></th>
+          <td data-firmware="esphome"><span>No ESPHome build listed</span></td>
+          <td data-firmware="tater"><strong>MWW, OWW, NWW</strong><span>Dual detection &amp; wake boundary · <a href="https://github.com/TaterTotterson/Tater-SAT1-RPi">Setup guide</a></span></td>
+        </tr>
+        <tr data-firmware="tater">
+          <th scope="row">ThirdReality S420<span>Voice &amp; Music Assistant</span></th>
+          <td data-firmware="esphome"><span>No ESPHome build listed</span></td>
+          <td data-firmware="tater"><strong>MWW, OWW, NWW</strong><span>Dual detection &amp; wake boundary · <a href="https://github.com/TaterTotterson/Tater-ThirdReality-Voice-Firmware">Firmware guide</a></span></td>
+        </tr>
+        <tr data-firmware="tater">
+          <th scope="row">Tater Linux Satellite<span>Linux computer with a mic and speaker</span></th>
+          <td data-firmware="esphome"><span>Linux app, not ESPHome firmware</span></td>
+          <td data-firmware="tater"><strong>MWW, OWW, NWW</strong><span>Wake boundary supported · Enable ONNX for OWW, NWW, and dual detection · <a href="https://github.com/TaterTotterson/Tater-Linux-Satellite">Setup guide</a></span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="small-note compat-note" data-firmware="esphome">ESPHome’s <a href="https://esphome.io/components/micro_wake_word/">microWakeWord component</a> uses models listed in the device’s configuration. <a href="https://www.home-assistant.io/voice_control/install_wake_word_add_on/">Home Assistant’s streaming openWakeWord</a> is separate and runs on the server.</p>
+    <p class="small-note compat-note" data-firmware="tater"><a href="https://github.com/TaterTotterson/Tater-Native-Firmware">ESP32 Tater Native Firmware guide</a> · A wake boundary is optional and needs a matching model, included in <a href="https://github.com/TaterTotterson/Tater-Wake-Words#package-details">full V9 and V10 catalog bundles</a>.</p>
+
+  </section>
+
+  <section class="compat-section" aria-labelledby="controller-title">
+    <h2 id="controller-title">Tater or Home Assistant?</h2>
+    <p>The firmware runs the wake models on the satellite. The controller you pair with manages settings and decides what handles your voice commands.</p>
+    <div class="compat-controllers">
+      <article>
+        <h3>Full Tater app</h3>
+        <p>Pair with the <a href="https://github.com/TaterTotterson/Tater">full Tater app</a> if you want Tater to handle conversations, tools, and device controls. Pick a word or paste its <code>.wake-bundle.json</code> link in Tater’s wake-word settings.</p>
+      </article>
+      <article>
+        <h3>Home Assistant bridge</h3>
+        <p>Already use Assist? Pair the same compatible Tater firmware directly with the <a href="https://github.com/TaterTotterson/Tater-Home-Assistant-Satellites">Home Assistant bridge integration</a>. <strong>You don’t need the full Tater app.</strong> Choose a wake word in <a href="https://github.com/TaterTotterson/Tater-Home-Assistant-Satellites/blob/main/docs/user-guide.md#configure-wake-words">Tater Satellites → Voice Defaults</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="compat-section" aria-labelledby="models-title">
+    <h2 id="models-title">Wake models explained</h2>
+    <dl class="compat-glossary">
+      <div><dt>microWakeWord (MWW)</dt><dd>A compact wake detector that fits on ESP32 satellites and also runs on more capable devices.</dd></div>
+      <div><dt>openWakeWord (OWW)</dt><dd>An alternative wake detector. Tater uses its ONNX model on supported satellites.</dd></div>
+      <div><dt>NanoWakeWord (NWW)</dt><dd>Another wake detector for supported satellites, with CNN and GRU model options.</dd></div>
+      <div><dt>Wake-boundary model</dt><dd>Once a detector hears the wake phrase, this matching model helps find where your command begins. When you say “Hey Tater, turn on the lights” without pausing, it helps avoid cutting off “turn on.”</dd></div>
+      <div><dt>Dual detection</dt><dd>A mode that pairs MWW with OWW or NWW. Both detectors must agree before the satellite wakes, which helps reduce false triggers.</dd></div>
+    </dl>
+  </section>
+
+  <a class="button primary compat-cta" href="../index.html#catalog-title">Find a compatible word <span aria-hidden="true">→</span></a>
 </section>
 </main>
   <footer class="site-footer">
