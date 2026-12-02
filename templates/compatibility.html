@@ -45,28 +45,39 @@
         <tr>
           <th scope="row">Amazon Echo</th>
           <td data-firmware="esphome"><strong class="compat-unavailable">Not compatible</strong></td>
-          <td data-firmware="tater"><strong>MWW, OWW, NWW</strong><span>Dual detection &amp; wake boundary · <a href="https://github.com/TaterTotterson/Tater-Echo-Firmware">Supported, unlocked models only</a></span></td>
+          <td data-firmware="tater"><strong>MWW, OWW, NWW</strong><span>Dual detection &amp; wake boundary · Supported, unlocked models only</span></td>
         </tr>
         <tr data-firmware="tater">
           <th scope="row">SAT1 HAT + Raspberry Pi<span>Different from ESP32 Satellite1</span></th>
           <td data-firmware="esphome"><span>No ESPHome build listed</span></td>
-          <td data-firmware="tater"><strong>MWW, OWW, NWW</strong><span>Dual detection &amp; wake boundary · <a href="https://github.com/TaterTotterson/Tater-SAT1-RPi">Setup guide</a></span></td>
+          <td data-firmware="tater"><strong>MWW, OWW, NWW</strong><span>Dual detection &amp; wake boundary</span></td>
         </tr>
         <tr data-firmware="tater">
           <th scope="row">ThirdReality S420<span>Voice &amp; Music Assistant</span></th>
           <td data-firmware="esphome"><span>No ESPHome build listed</span></td>
-          <td data-firmware="tater"><strong>MWW, OWW, NWW</strong><span>Dual detection &amp; wake boundary · <a href="https://github.com/TaterTotterson/Tater-ThirdReality-Voice-Firmware">Firmware guide</a></span></td>
+          <td data-firmware="tater"><strong>MWW, OWW, NWW</strong><span>Dual detection &amp; wake boundary</span></td>
         </tr>
         <tr data-firmware="tater">
           <th scope="row">Tater Linux Satellite<span>Linux computer with a mic and speaker</span></th>
           <td data-firmware="esphome"><span>Linux app, not ESPHome firmware</span></td>
-          <td data-firmware="tater"><strong>MWW, OWW, NWW</strong><span>Wake boundary supported · Enable ONNX for OWW, NWW, and dual detection · <a href="https://github.com/TaterTotterson/Tater-Linux-Satellite">Setup guide</a></span></td>
+          <td data-firmware="tater"><strong>MWW, OWW, NWW</strong><span>Wake boundary supported · Enable ONNX for OWW, NWW, and dual detection</span></td>
         </tr>
       </tbody>
     </table>
     <p class="small-note compat-note" data-firmware="esphome">ESPHome’s <a href="https://esphome.io/components/micro_wake_word/">microWakeWord component</a> uses models listed in the device’s configuration. <a href="https://www.home-assistant.io/voice_control/install_wake_word_add_on/">Home Assistant’s streaming openWakeWord</a> is separate and runs on the server.</p>
-    <p class="small-note compat-note" data-firmware="tater"><a href="https://github.com/TaterTotterson/Tater-Native-Firmware">ESP32 Tater Native Firmware guide</a> · A wake boundary is optional and needs a matching model, included in <a href="https://github.com/TaterTotterson/Tater-Wake-Words#package-details">full V9 and V10 catalog bundles</a>.</p>
+    <p class="small-note compat-note" data-firmware="tater">A wake boundary is optional and needs a matching model, included in <a href="https://github.com/TaterTotterson/Tater-Wake-Words#package-details">full V9 and V10 catalog bundles</a>.</p>
+  </section>
 
+  <section class="compat-section" aria-labelledby="satellite-repos">
+    <h2 id="satellite-repos">Tater satellite repositories</h2>
+    <p>Find firmware downloads and setup guides for your Tater satellite on GitHub.</p>
+    <ul class="compat-repos" role="list">
+      <li><a class="button secondary" href="https://github.com/TaterTotterson/Tater-Native-Firmware">Tater Native Firmware (ESP32)</a></li>
+      <li><a class="button secondary" href="https://github.com/TaterTotterson/Tater-Echo-Firmware">Tater Echo Firmware</a></li>
+      <li><a class="button secondary" href="https://github.com/TaterTotterson/Tater-ThirdReality-Voice-Firmware">ThirdReality S420 Firmware</a></li>
+      <li><a class="button secondary" href="https://github.com/TaterTotterson/Tater-SAT1-RPi">SAT1 HAT + Raspberry Pi</a></li>
+      <li><a class="button secondary" href="https://github.com/TaterTotterson/Tater-Linux-Satellite">Tater Linux Satellite</a></li>
+    </ul>
   </section>
 
   <section class="compat-section" aria-labelledby="controller-title">

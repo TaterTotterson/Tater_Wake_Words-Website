@@ -160,6 +160,20 @@
   line-height: 1.5;
 }
 
+.compat-repos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compat-repos li {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .compat-glossary {
   margin: 12px 0 0;
   border: 1px solid var(--border);
