@@ -54,6 +54,21 @@ class CatalogTests(unittest.TestCase):
         snapshot = normalize_catalog({"entries": [valid, invalid]})
         self.assertEqual([word["id"] for word in snapshot["words"]], ["hey tater"])
 
+    def test_quality_report_belongs_to_the_selected_bundle_version(self):
+        current = package(11, "Annett")
+        current["quality_url"] = current["bundle_url"].replace(".wake-bundle.json", ".quality.json")
+        current["wake_verifier_available"] = True
+        older = package(10, "Annett")
+        older["quality_url"] = current["quality_url"]
+        legacy = package(9, "Annett", bundle=False)
+        legacy["quality_url"] = "https://example.org/annett.quality.json"
+        versions = normalize_catalog({"entries": [current, older, legacy]})["words"][0]["versions"]
+        self.assertEqual(versions[0]["qualityUrl"], current["quality_url"])
+        self.assertNotIn("qualityUrl", versions[1])
+        self.assertNotIn("qualityUrl", versions[2])
+        self.assertEqual(list(versions[0]["links"]), ["bundle", "esphome"])
+        self.assertIn("On-device wake verifier", versions[0]["engines"])
+
     def test_phrase_key_handles_case_separators_and_apostrophes(self):
         self.assertEqual(phrase_key("  Hey__TATER! "), "hey tater")
         self.assertEqual(phrase_key("What’s up"), "whats up")

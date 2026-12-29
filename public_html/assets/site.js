@@ -49,6 +49,35 @@ function noteWithLink(container, message, target, label) {
   container.replaceChildren(paragraph);
 }
 
+function qualityMetrics(metrics) {
+  const list = node('dl', 'quality-metrics');
+  for (const { label, value } of metrics) {
+    const row = node('div');
+    row.append(node('dt', '', label), node('dd', '', value));
+    list.append(row);
+  }
+  return list;
+}
+
+function qualityModel(model) {
+  const card = node('article', 'quality-model');
+  const heading = node('div', 'quality-model-heading');
+  const rating = node('span', 'chip quality-rating', model.rating);
+  rating.dataset.rating = model.rating;
+  heading.append(node('h5', '', model.label), rating);
+  card.append(heading);
+  const metrics = Array.isArray(model.metrics)
+    ? model.metrics.filter((metric) => typeof metric?.label === 'string' && typeof metric.value === 'string')
+    : [];
+  if (metrics.length) card.append(qualityMetrics(metrics.slice(0, 4)));
+  if (metrics.length > 4) {
+    const more = node('details');
+    more.append(node('summary', 'text-link', 'More metrics'), qualityMetrics(metrics.slice(4)));
+    card.append(more);
+  }
+  return card;
+}
+
 async function initCatalog() {
   const results = get('results');
   let catalog;
@@ -70,11 +99,16 @@ async function initCatalog() {
   const hero = document.querySelector('.hero');
   const badge = document.querySelector('[data-catalog-count]');
   const copyStatus = get('copy-status');
+  const qualityPanel = get('quality-panel');
+  const qualityStatus = get('quality-status');
+  const qualityOverall = get('quality-overall');
+  const qualityModels = get('quality-models');
   const pageSize = 12;
   let pageIndex = 0;
   let opened = null;
   let versionIndex = 0;
   let lastWord = null;
+  let qualityRequest;
 
   badge.textContent = words.length.toLocaleString() + ' phrases';
   badge.hidden = false;
@@ -129,13 +163,47 @@ async function initCatalog() {
     copyStatus.textContent = '';
   }
 
+  async function renderQuality(pack) {
+    qualityRequest?.abort();
+    qualityPanel.hidden = !pack.qualityUrl;
+    qualityOverall.hidden = true;
+    qualityModels.replaceChildren();
+    if (!pack.qualityUrl) return;
+
+    qualityRequest = new AbortController();
+    const { signal } = qualityRequest;
+    get('quality-link').href = pack.qualityUrl;
+    qualityStatus.textContent = 'Loading quality report…';
+    try {
+      const response = await fetch(pack.qualityUrl, { signal, credentials: 'omit' });
+      if (!response.ok) throw new Error('Could not load quality report');
+      const report = await response.json();
+      if (signal.aborted) return;
+      if (report?.schema_version !== 1 || report.source !== 'trainer_validation'
+          || typeof report.overall !== 'string' || !Array.isArray(report.models)) {
+        throw new Error('Invalid quality report');
+      }
+      const models = report.models.filter((model) => typeof model?.label === 'string' && typeof model.rating === 'string');
+      if (!models.length) throw new Error('Quality report has no models');
+      qualityOverall.textContent = 'Overall · ' + report.overall;
+      qualityOverall.dataset.rating = report.overall;
+      qualityOverall.hidden = false;
+      qualityModels.replaceChildren(...models.map(qualityModel));
+      qualityStatus.textContent = '';
+    } catch {
+      if (!signal.aborted) qualityStatus.textContent = 'The quality report couldn’t load.';
+    }
+  }
+
   function selectVersion(index, preferredFormat) {
     versionIndex = index;
-    const links = opened.versions[index].links;
+    const pack = opened.versions[index];
+    const links = pack.links;
     const options = Object.keys(formats).filter((type) => links[type]);
     format.replaceChildren(...options.map((type) => new Option(formats[type].label, type)));
     if (options.includes(preferredFormat)) format.value = preferredFormat;
     renderInstall();
+    renderQuality(pack);
   }
 
   function renderDetail(word, focus = false) {
@@ -158,7 +226,7 @@ async function initCatalog() {
       const description = [
         languageLabel(pack.languages),
         Object.keys(pack.links).map((type) => formats[type].short).join(' + '),
-        pack.engines.includes('Wake boundary') ? 'Wake boundary' : '',
+        ...pack.engines.filter((engine) => engine === 'Wake boundary' || engine === 'On-device wake verifier'),
       ].filter(Boolean).join(' · ');
       title.append(node('strong', 'strong-label', 'Catalog V' + pack.generation + (pack.revision ? ' · Model revision ' + pack.revision : '')),
                    node('span', 'row-subtitle', description));
@@ -180,6 +248,7 @@ async function initCatalog() {
       history.replaceState({}, '', url);
     }
     opened = null;
+    qualityRequest?.abort();
     hero.hidden = false;
     detail.hidden = true;
     listPanel.hidden = false;

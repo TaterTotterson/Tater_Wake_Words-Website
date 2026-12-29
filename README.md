@@ -2,7 +2,7 @@
 
 [![Tater Wake Words: browse or request a wake word](https://img.shields.io/badge/Tater%20Wake%20Words-Browse%20and%20Request-F28C28?style=for-the-badge&logo=googlechrome&logoColor=white)](https://taterwakewords.com/)
 
-The Catalog First site for **taterwakewords.com**. It brings the published wake-word catalog, community training requests, Apple Silicon and NVIDIA Docker trainers, and compatibility guides into one place.
+The Catalog First site for **taterwakewords.com**. It brings the published wake-word catalog, community training requests, Apple Silicon, NVIDIA Docker, and AMD Docker trainers, and compatibility guides into one place.
 
 ## Build and preview
 
@@ -17,7 +17,7 @@ Open http://127.0.0.1:8781. Serve or deploy the contents of `public_html/` as a 
 
 - The public [Tater Wake Words manifest](https://github.com/TaterTotterson/Tater-Wake-Words/blob/main/wake_word_manifest.json) provides phrases and their install links. The builder groups normalized names into one catalog row and keeps the published packages newest first. The selected setup and language determine which version is recommended. The detail page keeps older versions available and shows separate links for wake bundles and ESPHome manifests.
 - The [public request issues](https://github.com/TaterTotterson/Tater-Wake-Words/issues) provide the request tracker. It reads all open requests and recent closed requests. The trainer’s labels determine **In progress**, **Available**, and **Needs attention**; an unprocessed open request is **Queued**. The tracker displays its snapshot time and does not estimate training percentages. The site does not collect recordings or expose trainer logs.
-- The browser reads the data snapshots from this website. It does not need GitHub credentials. If a refresh fails, a previous snapshot is retained with its original timestamp.
+- The browser reads catalog and request snapshots from this website. When the selected version links to a training quality report, the browser reads that public report from GitHub. It does not need GitHub credentials. If a snapshot refresh fails, the previous snapshot is retained with its original timestamp.
 
 Run the build periodically on the website host (for example, every 15 minutes) to refresh the published data. If needed for rate limits, supply a read-only token through the host’s `TATER_WAKE_GITHUB_TOKEN` environment variable. Do not commit credentials.
 

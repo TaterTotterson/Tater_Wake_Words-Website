@@ -26,8 +26,8 @@ ISSUES = f"https://api.github.com/repos/{REPO}/issues"
 PAGES = {
     "catalog": ("index.html", "Catalog", "Tater Wake Words", "Find ready-to-use wake words for Tater, Home Assistant, and ESPHome."),
     "requests": ("requests/index.html", "Requests", "Wake Word Requests | Tater Wake Words", "Request a wake word and follow its published status."),
-    "trainers": ("trainers/index.html", "Trainers", "Wake Word Trainers | Tater Wake Words", "Train your own wake word with Apple Silicon or NVIDIA Docker."),
-    "compatibility": ("compatibility/index.html", "Compatibility", "Wake Word Compatibility | Tater Wake Words", "Compare wake detection and wake-boundary support by satellite, and choose between Tater, Home Assistant, and ESPHome."),
+    "trainers": ("trainers/index.html", "Trainers", "Wake Word Trainers | Tater Wake Words", "Train your own wake word on Apple Silicon or with NVIDIA or AMD Docker."),
+    "compatibility": ("compatibility/index.html", "Compatibility", "Wake Word Compatibility | Tater Wake Words", "Find the right install link and compare wake model, wake boundary, and on-device wake verifier support by satellite."),
 }
 
 
@@ -113,7 +113,9 @@ def normalize_catalog(manifest):
             engines.extend(f"NanoWakeWord {arch.upper()}" for arch in ("cnn", "gru") if nano.get(arch))
         if entry.get("wake_boundary_available") is True:
             engines.append("Wake boundary")
-        phrases[key].append({
+        if bundle and entry.get("wake_verifier_available") is True:
+            engines.append("On-device wake verifier")
+        package = {
             "label": label,
             "slug": public_text(entry.get("slug")),
             "generation": int(source.group(1)),
@@ -121,7 +123,11 @@ def normalize_catalog(manifest):
             "languages": languages,
             "links": links,
             "engines": engines,
-        })
+        }
+        quality = entry.get("quality_url")
+        if bundle and quality == bundle.removesuffix(".wake-bundle.json") + ".quality.json":
+            package["qualityUrl"] = quality
+        phrases[key].append(package)
     if not phrases:
         raise ValueError("Wake word catalog has no valid packages")
     records = []

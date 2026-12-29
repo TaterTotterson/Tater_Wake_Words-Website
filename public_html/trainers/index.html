@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171819">
-  <meta name="description" content="Train your own wake word with Apple Silicon or NVIDIA Docker.">
+  <meta name="description" content="Train your own wake word on Apple Silicon or with NVIDIA or AMD Docker.">
   <meta property="og:title" content="Wake Word Trainers | Tater Wake Words">
-  <meta property="og:description" content="Train your own wake word with Apple Silicon or NVIDIA Docker.">
+  <meta property="og:description" content="Train your own wake word on Apple Silicon or with NVIDIA or AMD Docker.">
   <title>Wake Word Trainers | Tater Wake Words</title>
   <link rel="icon" href="../assets/images/wave.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,7 +26,7 @@
   </header>
   <main id="main" class="shell page-main"><section class="content-section" aria-labelledby="train-title">
   <div class="section-head page-title">
-    <div><span class="eyebrow">Make something yours</span><h1 id="train-title">Train your own wake word</h1><p>Two ways to run the same guided training workflow on your hardware.</p></div>
+    <div><span class="eyebrow">Make something yours</span><h1 id="train-title">Train your own wake word</h1><p>Choose the trainer for your Mac or Linux GPU.</p></div>
   </div>
   <div class="trainer-grid">
     <article class="trainer-card">
@@ -45,10 +45,18 @@
       <a class="button secondary" href="https://github.com/TaterTotterson/microWakeWord-Trainer-Nvidia-Docker#get-started-with-nvidia-docker">See Docker setup</a>
       <a class="text-link" href="https://github.com/TaterTotterson/microWakeWord-Trainer-Nvidia-Docker/pkgs/container/microwakeword">Docker images</a>
     </article>
+    <article class="trainer-card">
+      <span class="row-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="10" cy="12" r="3"/><path d="M15 10h2m-2 4h2M7 18v2m10-2v2"/></svg></span>
+      <span class="eyebrow">Linux container</span>
+      <h2>AMD Docker</h2>
+      <p>Run the trainer in Docker on a Linux host with a ROCm-compatible AMD GPU. Train from its local web interface.</p>
+      <a class="button secondary" href="https://github.com/TaterTotterson/microWakeWord-Trainer-AMD-Docker#get-started">See AMD Docker setup</a>
+      <a class="text-link" href="https://github.com/TaterTotterson/microWakeWord-Trainer-AMD-Docker/pkgs/container/microwakeword-amd">Docker images</a>
+    </article>
   </div>
   <div class="guide-cta">
     <h2>Export for your setup</h2>
-    <p>Train microWakeWord, openWakeWord, or NanoWakeWord CNN / GRU. Full bundles can also include a per-word wake-boundary model.</p>
+    <p>Train microWakeWord, openWakeWord, or NanoWakeWord CNN / GRU. Full bundles can also include a wake-boundary model and an on-device wake verifier.</p>
     <a class="text-link" href="../compatibility/index.html">Compare compatibility →</a>
   </div>
 </section>
