@@ -4,6 +4,7 @@
 import argparse
 from collections import defaultdict
 from datetime import datetime, timezone
+import hashlib
 import html
 import json
 import os
@@ -233,6 +234,10 @@ def read_data(output, name):
 
 def render_pages(output):
     layout = Template((ROOT / "templates" / "layout.html").read_text(encoding="utf-8"))
+    assets = {
+        name: f"assets/{name}?v={hashlib.sha256((PUBLIC / 'assets' / name).read_bytes()).hexdigest()[:16]}"
+        for name in ("site.css", "site.js", "compatibility.css")
+    }
     for current, (relative, _, title, description) in PAGES.items():
         base = "" if current == "catalog" else "../"
         navigation = " ".join(
@@ -240,9 +245,10 @@ def render_pages(output):
             for key, (path, label, _, _) in PAGES.items()
         )
         body = Template((ROOT / "templates" / f"{current}.html").read_text(encoding="utf-8")).substitute(base=base)
-        page_styles = f'\n  <link rel="stylesheet" href="{base}assets/compatibility.css">' if current == "compatibility" else ""
+        page_styles = f'\n  <link rel="stylesheet" href="{base}{assets["compatibility.css"]}">' if current == "compatibility" else ""
         result = layout.substitute(base=base, title=html.escape(title), description=html.escape(description),
-                                   navigation=navigation, page=current, body=body, page_styles=page_styles)
+                                   navigation=navigation, page=current, body=body, page_styles=page_styles,
+                                   stylesheet=base + assets["site.css"], script=base + assets["site.js"])
         write_text(output / relative, result)
 
 
